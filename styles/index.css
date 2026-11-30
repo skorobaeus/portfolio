@@ -1,6 +1,5 @@
 :root {
   --gap: calc(2.1875rem);
-  /* --column: calc(8.4375rem); */
   --column: calc((100vw - var(--gap) * 12) / 11);
 }
 
@@ -22,9 +21,10 @@ body {
   padding: calc(var(--gap) * 2) var(--gap);
   font-family: "Manrope", sans-serif;  
   font-size: 1.25rem;
+  color: #18191C;
 }
 
-h1, h2 {
+h1, h2, h3 {
   font-weight: 800;
   text-transform: lowercase;
 }
@@ -32,6 +32,11 @@ h1, h2 {
 h1 .title {
   font-size: 6rem;
   line-height: 6rem;
+}
+
+.case-intro .title {
+  font-size: 5rem;
+  line-height: 5rem;
 }
 
 .intro .title {
@@ -105,7 +110,7 @@ h2 {
 }
 
 a {
-  color: #000;
+  color: #18191C;
 }
 
 main, header {
@@ -115,7 +120,7 @@ main, header {
 .cover {
   width: 100%;
   height: 50vh;
-  background-color: #000;
+  background-color: #18191C;
   background-size: contain; 
   background-position: center; 
   background-repeat: no-repeat;
@@ -145,7 +150,7 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: space-between;  
-  background-color: #000;
+  background-color: #18191C;
   color: #FFF;
 }
 
@@ -227,6 +232,8 @@ main {
 
 .text-columns {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: end;  
   gap: var(--gap);
   margin-block-start: var(--column);
 }
@@ -241,6 +248,12 @@ main {
   text-transform: none;
 }
 
+.text-columns h3 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-transform: none;
+}
+
 .text-columns-content, .graphics, .slider {
   width: calc(var(--column) * 8 + var(--gap) * 7);
 }
@@ -250,12 +263,12 @@ main {
   font-weight: 800; 
 }
 
-.text-columns-content--s {
+.text-columns-content--s .text-columns-p-wrapper{
   column-count: 2;
   column-gap: var(--gap);
 }
 
-.text-columns-content--s.credits {
+.text-columns-content--s.credits .text-columns-p-wrapper{
   column-count: 1;
 }
 
@@ -267,6 +280,93 @@ main {
   padding-inline-start: var(--gap);
 }
 
+.text-columns-content--stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.stat-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(var(--column) * 4 + var(--gap) * 3);
+  min-height: calc(var(--column) * 2 + var(--gap) * 1);
+  padding: calc(var(--gap) / 2);
+  background-color: #18191C;
+  color: #FFF;
+}
+
+.stat-value {
+  font-size: 5rem;
+  font-weight: 800;
+}
+
+.stat-value--before, .stat-value--after {
+  display: block;
+}
+
+.stat-value--before {
+  font-size: 0.5em;
+  text-decoration: line-through;
+}
+
+.stat-value--after {
+  line-height: 1;
+}
+
+.text-columns-content--masonry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.text-columns-content-masonry-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;  
+  padding: 60px 40px;
+  background-color: #18191C;
+  color: #FFF;
+  font-size: 0.8em;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+  cursor: pointer;  
+}
+
+.text-columns-content-masonry-item--l {
+  width: calc((100% - 2 * var(--gap)) / 3 * 2 + var(--gap));
+}
+
+.text-columns-content-masonry-item--s {
+  width: calc((100% - 2 * var(--gap)) / 3);
+}
+
+.text-columns-content-masonry-item.rotated {
+  transform: rotateX(180deg);
+  transition: transform 1s;
+}
+
+.text-columns-content-masonry-item--face {
+  backface-visibility: hidden;
+}
+
+.text-columns-content-masonry-item--back {
+  position: absolute;
+  inset: 20px;  
+  backface-visibility: hidden;
+  transform: rotateX(180deg);
+  overflow-y: scroll;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: #999 transparent;  
+}
+
+.text-columns-content-masonry-item img {
+  width: 85%;
+}
+
 .graphics, .slider {
   margin-block-start: var(--column);
   margin-inline-start: auto;
@@ -275,13 +375,17 @@ main {
 .graphics img, .slider img {
   display: block;
   width: 100%;
-  box-shadow: 7px 7px 0px 0px #000000;
-  border: 1px solid;  
+  /* box-shadow: 7px 7px 0px 0px #18191C000; */
+  /* border: 1px solid;   */
 }
 
 .graphics figcaption {
   margin-block-start: calc(var(--gap) / 2);
   font-size: 1rem;
+}
+
+.text-columns h3 {
+  margin-block-end: calc(var(--gap) / 2);
 }
 
 .text-columns h3:not(:first-child) {
@@ -331,7 +435,8 @@ main {
 }
 
 iframe {
-  width: 100%;  
+  width: 100%;
+  border: none;
 }
 
 @media (max-width: 1300px) {
@@ -340,7 +445,7 @@ iframe {
     line-height: clamp(4.75rem, calc(1.233px + 4.982vw), 6rem);
   }
 
-  h1 .subtitle, .greeting, .portfolio-item--l, .type, .elaboration, .text-columns-content--l, .text-columns-title h2 {
+  h1 .subtitle, .greeting, .portfolio-item--l, .type, .elaboration, .text-columns-content--l, .text-columns-title h2, .text-columns-title h3 {
     font-size: 1.5rem;
   }
 
